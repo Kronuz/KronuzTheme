@@ -185,9 +185,14 @@ const tmTheme = (light) => {
   s += `\t<key>settings</key>\n\t<array>\n`;
   // global settings entry (no scope)
   s += tmEntry(null, {
-    background: L(g.background), foreground: L(g.foreground), caret: L(g.caret),
+    // Syntect/bat interprets alpha 01 as the terminal's default foreground.
+    background: L(g.background), foreground: "#00000001", caret: L(g.caret),
     lineHighlight: L(g.lineHighlight), selection: L(g.selection), invisibles: L(g.invisibles),
   });
+  // Every highlighted grammar is rooted at source.* or text.*. Restore the
+  // canonical true-color foreground for those grammars while leaving bat's
+  // unhighlighted fallback (text.plain) on the terminal foreground.
+  s += tmEntry("source, text - text.plain", { foreground: L(g.foreground) });
   // one entry per scoped rule that sets a foreground
   for (const t of darkTokens) {
     if (!("scope" in t) || !t.settings.foreground) continue;
