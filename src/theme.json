@@ -1,7 +1,8 @@
 {
 	"name": "Kronuz",
 	"type": "dark",
-	"colors": {
+	"vscode": {
+		"colors": {
 		"activityBar.background": "#1a1a1a",
 		"activityBar.foreground": "#ffffff",
 		"activityBarBadge.background": "#3655b5",
@@ -47,10 +48,11 @@
 		"tab.inactiveBackground": "#282828",
 		"tab.inactiveForeground": "#d8d8d8",
 		"terminal.ansiWhite": "#ffffff",
-		"terminal.background": "#101010",
+			"terminal.background": "#101010",
 		"titleBar.activeBackground": "#505050"
+		}
 	},
-	"tokenColors": [
+	"tokens": [
 		{
 			"settings": {
 				"activeGuide": "#df940088",

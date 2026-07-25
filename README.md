@@ -1,36 +1,62 @@
 # Kronuz Theme
 
-A warm, low-contrast theme built on the classic Kronuz palette: earthy keyword
-oranges, warm string greens, a brick-red for types, against neutral-gray UI
-surfaces, with warmth in the text and a signature warm caret (`#c07020`).
+The canonical source and generator for the Kronuz color theme.
 
-Ships two variants:
+One dark definition, one named palette, and one scope map generate consistent dark
+and light themes for:
 
-- **Kronuz** — the dark theme (neutral-gray editor background `#383838`).
-- **Kronuz Light** — a light variant in the same spirit (near-white background
-  `#fafafa`, the same hues deepened for contrast).
+- VS Code
+- Sublime Text
+- TextMate/syntect consumers such as bat, git-delta, and yazi
+- Zed
 
-## Building
+The editor integrations live in their own repositories. This repository owns only the
+shared design, transformations, and reproducible output.
 
-This repo is the **single source of truth** for the Kronuz syntax theme across
-editors. The canonical dark theme lives in `src/base-dark.json` (the verbatim 0.0.6
-tokenColors + workbench colors); `build.mjs` merges in a few modern, normalized scopes
-and emits, identically:
-
-- **VS Code** — `themes/Kronuz-color-theme.json` (dark) + `themes/Kronuz-light-color-theme.json`
-- **Sublime Text** — `../Kronuz-Theme/Kronuz.sublime-color-scheme` (+ light)
-- **TextMate** — `../KronuZSH/integrations/themes/Kronuz.tmTheme` (+ light), used by
-  bat, git-delta and yazi's syntect code preview
-- **Zed** — `zed/themes/Kronuz.json` (a theme family carrying both dark + light); drop it
-  into `~/.config/zed/themes/` to use it
+## Build
 
 ```sh
-npm run build   # or: node build.mjs
+npm run build
 ```
 
-Every **light** variant is derived mathematically from its dark counterpart (lightness
-inverted, hue/saturation kept, chromatics deepened), so they never drift. Sibling repos
-are written only when checked out next to this one. To change a colour, edit
-`src/base-dark.json` (or the additions in `build.mjs`) and re-run.
+Every build writes a complete, self-contained artifact set under `dist/`:
 
-**Enjoy!**
+```text
+dist/
+├── vscode/
+├── sublime/
+├── textmate/
+└── zed/
+```
+
+When sibling checkouts are present, the same bytes are synchronized into them:
+
+```text
+~/code/
+├── KronuzTheme/            this repository
+├── kronuz-theme-vscode/    VS Code extension
+├── kronuz-theme-sublime/   Sublime package
+└── KronuZSH/               TextMate consumers
+```
+
+During the repository rename, `Kronuz-Theme/` is accepted as the legacy Sublime
+sibling name.
+
+## Source
+
+`src/theme.json` preserves the original 0.0.6 dark token rules and keeps VS Code-only
+UI colors under an explicit `vscode` target section. `build.mjs` adds the
+named palette and modern TextMate scopes, derives the light palette mathematically,
+and emits each target format.
+
+Generated files are outputs. Change the canonical source or generator, rebuild, and
+commit the corresponding output changes in each affected repository.
+
+## Repository names
+
+- Generator: `KronuzTheme`
+- VS Code: `kronuz-theme-vscode`
+- Sublime Text: `kronuz-theme-sublime`
+- Shell integrations: `KronuZSH`
+
+The GitHub repositories still need to be created/renamed to match this layout.
